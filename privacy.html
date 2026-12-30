@@ -78,7 +78,7 @@
 <body>
     <div class="container">
         <h1>TideTone 隐私政策</h1>
-        <p class="date">最后更新：2026年12月11日</p>
+        <p class="date">最后更新：2026年12月30日</p>
         
         <div class="contact" style="margin-top: 0; margin-bottom: 24px;">
             <p><strong>技术支持 / Tech Support:</strong> 如果您有任何问题或需要支持，请发邮件至</p>
@@ -139,7 +139,8 @@
         <h2>3. 数据存储与安全</h2>
         <ul>
             <li>个人云同步通过 Apple CloudKit 私有数据库保存曲谱和曲库整理数据，供您在使用同一 iCloud 账户的设备上访问。</li>
-            <li>您主动分享的单谱或曲谱包存放在腾讯云对象存储（COS）的公开可读位置。持有分享码或对应文件链接的人可以读取和转发该副本。上传使用临时安全凭证。</li>
+            <li>使用 TideTone 1.4.0 发布单谱或曲谱包，需要通过 Apple 登录并拥有有效的 Pro 权益。App 通过 HTTPS 将您选择分享的曲谱副本发送至发布服务。服务端验证 Pro 权益，保存处理发布和管理保留期限所需的记录。分享副本存放在腾讯云对象存储（COS）的公开可读位置。任何持有分享码或对应公开链接的人都可以读取和转发该副本。部分旧版本使用临时安全凭证上传。请勿分享包含个人信息或其他不愿公开的内容。</li>
+            <li lang="en">Publishing an individual score or a score pack in TideTone 1.4.0 requires Sign in with Apple and active Pro access. The app sends a copy of the material you choose to share to the publishing service over HTTPS. The service verifies Pro access and keeps the records needed to publish shared scores and manage their retention. The shared copy is publicly readable in Tencent Cloud Object Storage (COS). Anyone with the code or its public link can read and forward it. Some older versions use temporary security credentials for uploads. Avoid sharing personal information or anything you wish to keep private.</li>
             <li>我们不会出售、出租或共享您的个人数据给第三方用于商业目的。</li>
             <li>我们不会将您的数据用于广告追踪。</li>
         </ul>
@@ -149,17 +150,22 @@
         <ul>
             <li><strong>Sign in with Apple：</strong>Apple 的隐私保护登录服务。</li>
             <li><strong>Apple iCloud / CloudKit。</strong>用于个人曲谱和曲库整理数据的私有同步。</li>
-            <li><strong>腾讯云。</strong>腾讯云对象存储（COS）用于存放您主动分享的曲谱副本。腾讯云服务器用于接收可选使用统计，以及验证、处理和保存您主动提交的账号注销请求。两者使用独立的服务与存储目录。统计备份存放在独立的私有 COS 存储中。</li>
+            <li><strong>腾讯云。</strong>腾讯云对象存储（COS）存放您主动分享的曲谱副本。TideTone 使用腾讯云服务器处理分享发布、接收您选择提供的使用统计，并验证及执行您提交的账号注销请求。使用统计和账号注销记录由独立的服务处理，并分别存放。使用统计备份存放在独立的私有存储空间。</li>
+            <li lang="en"><strong>Tencent Cloud.</strong> Tencent Cloud Object Storage (COS) stores the score copies you choose to share. TideTone uses Tencent Cloud servers to process publication, receive optional usage analytics and verify and process account deletion requests. Analytics and account deletion use separate services and storage locations. Analytics backups are kept in separate private storage.</li>
             <li><strong>Apple App Store：</strong>用于处理应用内购买，Apple 的隐私政策适用。</li>
         </ul>
 
         <h2>5. 数据保留与删除</h2>
-        <p>在支持账号删除的最新版本中，您可从设置页重新验证当前的 Apple 登录身份，提交注销请求并查看处理进度。提交申请本身不会立即删除曲谱。完成流程会清理本机上已核实属于当前账号的曲谱、备份及相关账号资料，清理当前 iCloud 私有数据库中该账号的曲谱和曲库整理记录，并撤销 TideTone 的 Apple 登录授权。只有这些步骤均确认完成后才显示注销完成；仍待处理、失败或尚需重新验证的请求不会显示完成。旧版本仅提交申请或执行本机清理，不代表 iCloud 记录已删除。相关请求也可通过下方邮箱联系我们。</p>
-        <p>为验证和继续处理申请及撤销 Apple 登录授权，服务器处理必要的 Apple 身份凭证，不将原始凭证、姓名或邮箱写入注销记录。服务器保存由账号标识生成的专用带密钥摘要、请求编号、申请时间、处理状态，以及必要的清理回执和防回传记录；这些记录可通过再次身份验证关联到您的请求，属于账号处理资料，不属于匿名使用统计。用于撤销授权的凭证加密保存，确认撤销后清除。短期验证信息和会话会到期失效并清理。注销处理记录及其独立私有本机备份目前没有固定的自动删除期限。该处理不改变使用统计的保留规则。</p>
-        <p>清理仅处理已核实属于当前账号的数据，不清空整个 iCloud、不删除游客或其他账号的数据。此流程不表示已远程清除其他设备上的本地副本；旧版本设备仍可能保有或重新上传副本。单谱的分享副本在分享 7 天后自动删除。用户曲包在 7 天后清理。开发者推广曲包保留。账号注销不改变这些规则。注销不会自动取消 App Store 订阅，您可通过页面中的订阅管理入口另行管理。使用统计的保留与删除见<a href="#usage-analytics">可选的使用统计</a>。</p>
-        <p lang="en">In the latest versions supporting account deletion, you can reauthenticate your current Sign in with Apple identity in Settings, submit a deletion request, and check its status. Submitting a request does not immediately delete scores. The completed flow clears verified account-owned scores, backups and related account data on this device, removes this account's scores and library-organization records from the current private iCloud database, and revokes TideTone's Sign in with Apple authorization. Completion is shown only after all these steps are confirmed; pending, failed or reauthentication-required requests are not shown as completed. Older versions that only submit requests or perform local cleanup do not establish that iCloud records have been deleted. You can also contact the email below.</p>
-        <p lang="en">To verify and resume a request and revoke Apple sign-in authorization, the server processes necessary Apple identity credentials without storing the original credentials, your name or email in deletion records. It retains a dedicated keyed digest of the account identifier, a request ID, submission time, processing status, and necessary cleanup receipts and safeguards against data being uploaded again. These records can be linked to your request after renewed identity verification and are account-processing data, not anonymous usage analytics. Credentials needed for revocation are stored encrypted and cleared after revocation is confirmed. Short-lived verification and session records expire and are cleared. Deletion records and their separate private local backups currently have no fixed automatic deletion period. This does not change analytics retention.</p>
-        <p lang="en">Cleanup processes only data whose ownership by the current account has been verified, without clearing an entire iCloud database or deleting guest or other accounts' data. This flow does not establish remote erasure of local copies on other devices; older app versions may still retain or upload copies again. Shared copies of individual scores are automatically deleted after 7 days. User-shared score packs are removed after 7 days. Developer promotional packs are retained. Account deletion does not change these rules. Account deletion does not automatically cancel App Store subscriptions; use the subscription-management link separately. For analytics retention and deletion, see <a href="#usage-analytics-en">Optional usage analytics</a>.</p>
+        <p>单谱分享副本自成功发布起满 7 天后由存储服务自动清理。曲谱包没有固定的自动到期日，由 TideTone 管理者手动删除前持续保留。注销账号不会提前终止有效的公开分享。公开副本删除后，原链接将无法再获取这份副本。已经导入、保存、截图或转发的内容无法撤回。</p>
+        <p>在 TideTone 1.4.0 中，您可以在设置中重新验证当前用于 Apple 登录的身份，申请注销账号。注销过程中，TideTone 会清除本机上已核实属于此账号的曲谱、备份和相关资料，清除当前 iCloud 私有空间中此账号的曲谱和曲库整理记录，删除账号服务授权资料，并撤销 Apple 登录授权。清理仅涉及该账号，不会清空整个 iCloud，也不会删除游客或其他账号的数据。其他设备上的本地副本不会因此远程删除，旧版本设备可能仍会保存或重新上传副本。</p>
+        <p>提交申请后，App 会核对账号、请求及清理范围。收到的处理记录与本次请求不符、服务暂不可用、网络中断或核验失败时，App 会保留待处理状态或提供重试。只有在上述步骤都确认完成后，App 才会显示注销完成。您可以在设置中查看进度。部分旧版本只能提交申请或执行本机清理，不能据此判断 iCloud 记录已经删除。</p>
+        <p>服务器会处理核验身份和继续办理请求所需的 Apple 凭证。注销记录不保存明文身份令牌、授权码、姓名或邮箱。撤销 Apple 授权所需的资料会加密保存，处理完成后清除。短期验证信息和会话到期后失效。必要的账号专用带密钥摘要、账号版本、申请编号和提交时间、处理状态、注销回执、防止旧设备回传数据的记录及其私有本机备份，可以通过再次验证身份与请求关联，目前没有固定的自动删除期限。</p>
+        <p>账号数据一经删除无法恢复。注销账号不会自动取消 App Store 订阅，请在 Apple 账户设置中单独管理。使用统计的保留和删除规则见<a href="#usage-analytics">可选的使用统计</a>。如需咨询隐私问题或申请删除分享副本，请通过本政策所列邮箱联系 TideTone。</p>
+        <p lang="en">The storage service automatically removes a shared copy of an individual score seven days after publication. Score packs have no automatic expiry date. They remain available until the TideTone operator removes them manually. Deleting your account does not end an active public share early. Once a public copy is removed, its link no longer retrieves that copy. We cannot recall copies that others have imported, saved, captured or forwarded.</p>
+        <p lang="en">In TideTone 1.4.0, you can request account deletion in Settings after verifying your Sign in with Apple identity again. The process removes the scores, backups and related data verified as belonging to your account on this device. It also removes your scores and library organization data from the current private iCloud database, deletes authorization data held by the account service and revokes Sign in with Apple access. This leaves other iCloud content, guest data and other accounts’ data intact. It does not erase local copies on other devices remotely. Older versions may retain or upload those copies again.</p>
+        <p lang="en">After you submit a request, TideTone checks that the account, request and deletion scope match. If a receipt does not match, the service is unavailable, the connection fails or verification is unsuccessful, the app keeps the request pending or offers a retry. TideTone confirms completion only after verifying every step. You can check progress in Settings. Some older versions can only submit a request or clear local data. Neither action alone confirms removal of iCloud records.</p>
+        <p lang="en">The server processes the Apple credentials needed to verify your identity and continue the request. Deletion records exclude plaintext identity tokens, authorization codes, names and email addresses. The service encrypts the material needed to revoke Apple authorization and removes it when processing is complete. Short-term verification data and sessions expire. Necessary records include an account-specific keyed digest, the account version, the request ID, submission time, status, deletion receipts and records that help prevent older devices from uploading deleted data again. These records and their private local backups can be linked to your request after identity verification. They currently have no fixed automatic deletion schedule.</p>
+        <p lang="en">Account data deletion is permanent. Deleting your account does not cancel App Store subscriptions. Manage them separately in Apple Account settings. See <a href="#usage-analytics-en">Optional usage analytics</a> for analytics retention and deletion. For privacy questions or to request removal of a shared copy, use the email address in this policy.</p>
 
         <h2>6. 儿童隐私</h2>
         <p>TideTone 不针对 13 岁以下儿童。我们不会故意收集 13 岁以下儿童的个人信息。</p>
